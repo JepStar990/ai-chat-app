@@ -1,0 +1,263 @@
+/* ── Global ───────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+    --bg: #000000;
+    --bg2: #0D0D0D;
+    --surface: #141414;
+    --border: #222222;
+    --accent: #FFD400;
+    --accent2: #FFA500;
+    --text: #F0F0F0;
+    --text-dim: #666666;
+    --text-muted: #444444;
+    --font-mono: 'Space Mono', monospace;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 6px;
+}
+
+html, body, [class*="css"] {
+    font-family: var(--font-body) !important;
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+}
+
+/* ── Hide Streamlit chrome ─────────────────────────────────── */
+#MainMenu, footer, header, .stDeployButton { display: none !important; }
+.block-container { padding-top: 1rem !important; max-width: 860px !important; }
+
+/* ── Sidebar ───────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+    background: var(--bg2) !important;
+    border-right: 1px solid var(--border) !important;
+}
+[data-testid="stSidebar"] > div { padding: 1.5rem 1rem !important; }
+
+.sidebar-logo {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+.logo-letter {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+}
+.logo-text {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text);
+    letter-spacing: -0.5px;
+}
+
+.sidebar-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin: 0 0 8px 0;
+}
+
+.mode-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: var(--radius);
+    margin-top: 6px;
+}
+.mode-badge.reasoning {
+    background: rgba(255, 212, 0, 0.1);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+.mode-badge.chat {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+}
+
+.memory-fact {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+.fact-key {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+.fact-val { color: var(--text); }
+
+.user-email {
+    font-size: 12px;
+    color: var(--text-dim);
+    word-break: break-all;
+    margin-bottom: 8px;
+}
+
+.dim-text { font-size: 12px; color: var(--text-muted); }
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.stButton > button {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 12px !important;
+    transition: all 0.15s !important;
+}
+.stButton > button:hover {
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+    background: rgba(255,212,0,0.05) !important;
+}
+
+/* Primary / form submit buttons */
+[data-testid="stForm"] .stButton > button {
+    background: var(--accent) !important;
+    color: #000 !important;
+    border-color: var(--accent) !important;
+    font-weight: 700 !important;
+}
+[data-testid="stForm"] .stButton > button:hover {
+    background: #e6bf00 !important;
+    border-color: #e6bf00 !important;
+    color: #000 !important;
+}
+
+/* ── Inputs ────────────────────────────────────────────────── */
+.stTextInput > div > div > input,
+.stTextArea > div > div > textarea {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    font-family: var(--font-body) !important;
+}
+.stTextInput > div > div > input:focus,
+.stTextArea > div > div > textarea:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 2px rgba(255,212,0,0.15) !important;
+}
+
+/* ── Chat ──────────────────────────────────────────────────── */
+.chat-header h2 {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+[data-testid="stChatMessage"] {
+    background: transparent !important;
+    border: none !important;
+    padding: 6px 0 !important;
+}
+
+/* User bubble */
+[data-testid="stChatMessage"][data-testid*="user"] {
+    flex-direction: row-reverse !important;
+}
+
+.stChatMessage p { color: var(--text) !important; line-height: 1.65 !important; }
+
+/* Chat input */
+[data-testid="stChatInput"] > div {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+}
+[data-testid="stChatInput"] textarea {
+    background: transparent !important;
+    color: var(--text) !important;
+    font-family: var(--font-body) !important;
+}
+[data-testid="stChatInput"]:focus-within > div {
+    border-color: var(--accent) !important;
+}
+
+/* ── Login page ────────────────────────────────────────────── */
+.login-wrapper {
+    text-align: center;
+    padding: 48px 0 32px;
+}
+.login-logo {
+    width: 56px; height: 56px;
+    background: var(--accent);
+    color: #000;
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    margin: 0 auto 16px;
+}
+.login-title {
+    font-family: var(--font-mono);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 8px;
+}
+.login-subtitle {
+    color: var(--text-dim);
+    font-size: 15px;
+    margin: 0 0 40px;
+}
+
+/* ── Empty state ───────────────────────────────────────────── */
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--text-muted);
+}
+.empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    color: var(--border);
+}
+.empty-state p { font-size: 15px; }
+
+/* ── Reasoning block ───────────────────────────────────────── */
+.reasoning-block {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+}
+
+/* ── Toggle ────────────────────────────────────────────────── */
+.stToggle > label { color: var(--text) !important; font-size: 13px !important; }
+[data-testid="stToggle"] div[data-checked="true"] {
+    background-color: var(--accent) !important;
+}
+
+/* ── Divider ───────────────────────────────────────────────── */
+hr { border-color: var(--border) !important; margin: 16px 0 !important; }
+
+/* ── Alerts ────────────────────────────────────────────────── */
+[data-testid="stAlert"] {
+    background: var(--surface) !important;
+    border-radius: var(--radius) !important;
+}
+.stAlert p { font-size: 13px !important; }
